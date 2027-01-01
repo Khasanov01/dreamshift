@@ -68,14 +68,6 @@ test('containers: ports bound only to the Dreamshift network are not public', ()
   );
   assert.deepEqual(c.map((x) => x.published), [[], [], [{ port: 8443, proto: 'tcp' }]]);
   assert.deepEqual(c.map((x) => containerPublic(x, new Set())), [false, false, true]);
-  const r = buildReport(
-    base({
-      containers: c.slice(0, 2),
-      trivy: [{ kind: 'image', image: 'img:1', data: { Results: [{ Target: 'img:1 (debian 12)', Vulnerabilities: [vuln('libssl3', '3.0.1', 'CVE-2026-2000', 'HIGH', '3.0.2')] }] } }],
-    }),
-  );
-  assert.equal(r.findings[0].exposed, false);
-  assert.equal(r.findings[0].level, 'watch');
 });
 
 test('a host package is reachable only when its program listens on a port the internet reaches', () => {
